@@ -139,6 +139,10 @@ class ExportHelper(private val context: Context) {
         val date = Date(timestamp)
         return SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(date)
     }
+
+    /** Accepts ISO-ish strings stored in Room for createdAt fields. */
+    private fun formatDate(timestamp: String): String =
+        timestamp.toLongOrNull()?.let { formatDate(it) } ?: timestamp
 }
 
 /**

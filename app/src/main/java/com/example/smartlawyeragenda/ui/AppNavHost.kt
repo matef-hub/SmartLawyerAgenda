@@ -158,7 +158,7 @@ fun AppNavHost(
         composable(NavigationConstants.ADD_SESSION_ROUTE) {
             AddEditSessionScreen(
                 navController = navController,
-                caseId = 0L, // Will show case selection
+                cases = uiState.sessions.map { it.case }.distinctBy { it.caseId }, // Will show case selection
                 onSave = { session ->
                     // Get the case for this session
                     val case = uiState.sessions.find { it.case.caseId == session.caseId }?.case
@@ -185,7 +185,7 @@ fun AppNavHost(
 
             AddEditSessionScreen(
                 navController = navController,
-                caseId = caseId,
+                cases = uiState.sessions.map { it.case }.distinctBy { it.caseId },
                 onSave = { session ->
                     // Get the case for this session
                     val case = uiState.sessions.find { it.case.caseId == session.caseId }?.case
@@ -224,7 +224,7 @@ fun AppNavHost(
                 // Session found in current state
                 AddEditSessionScreen(
                     navController = navController,
-                    caseId = sessionWithCase.case.caseId,
+                    cases = uiState.sessions.map { it.case }.distinctBy { it.caseId },
                     existingSession = sessionWithCase.session,
                     onSave = { session ->
                         viewModel.saveSession(
@@ -270,7 +270,7 @@ fun AppNavHost(
                         // Show edit screen with loaded data
                         AddEditSessionScreen(
                             navController = navController,
-                            caseId = loadedCase!!.caseId,
+                            cases = uiState.sessions.map { it.case }.distinctBy { it.caseId },
                             existingSession = loadedSession,
                             onSave = { session ->
                                 viewModel.saveSession(
@@ -314,6 +314,12 @@ fun AppNavHost(
                 },
                 onExportCsvClick = {
                     showCsvExportDialog = true
+                },
+                onPopulateSampleDataClick = {
+                    viewModel.populateSampleData()
+                },
+                onClearAllDataClick = {
+                    viewModel.clearAllData()
                 },
                 onBackClick = {
                     NavigationHelper.navigateBack(navController)

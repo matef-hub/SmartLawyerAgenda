@@ -30,10 +30,11 @@ jobs:
       - name: Capture screenshots on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: 30
           arch: x86_64
-          target: default
+          target: google_apis
           disable-animations: true
+          emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: PKG=com.example.smartlawyeragenda APK=app/build/outputs/apk/debug/app-debug.apk bash .github/scripts/shots.sh
 

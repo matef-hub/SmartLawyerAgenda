@@ -29,7 +29,7 @@ data class CaseEntity(
     val opponentName: String? = null,
 
     // Case creation timestamp
-    val createdAt: String = System.currentTimeMillis(),
+    val createdAt: String = System.currentTimeMillis().toString(),
 
     // Additional case details (optional)
     val caseType: String? = null,
